@@ -63,9 +63,11 @@ echo "$FILE"
 
 curl "$URL" --output "$FILE"
 
+EXTRACT_DIR="${SRC_DIR}/nvim-linux-${ARCH}"
+rm -rf "$EXTRACT_DIR" || :
 tar xzvf "$FILE"
 
-cd "${SRC_DIR}/nvim-linux-${ARCH}" || exit 1
+cd "$EXTRACT_DIR" || exit 1
 
 VIM_BIN="${TARGET}/bin/nvim"
 if [ -e "$VIM_BIN" ]; then
@@ -73,7 +75,10 @@ if [ -e "$VIM_BIN" ]; then
 fi
 sudo cp "bin/nvim" "$VIM_BIN"
 
+sudo rm -rf "${TARGET}/lib" || :
 sudo cp -R "lib" "${TARGET}"
+
+sudo rm -rf "${TARGET}/share" || :
 sudo cp -R "share" "${TARGET}"
 
 echo "$CHECK_VER" > "$VER_FILE"
