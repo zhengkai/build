@@ -9,15 +9,15 @@ fi
 cd /usr/local/src
 
 if [ ! -d stderred ]; then
-	git clone https://github.com/sickill/stderred.git
+	git clone https://github.com/ku1ik/stderred.git
 fi
 cd stderred
 
 sudo apt-get install build-essential cmake
 
-make
+make 64
 
-SO="build/libstderred.so"
+SO="lib64/libstderred.so"
 if [ ! -f "$SO" ]; then
 	>&2 echo build failed
 	exit
