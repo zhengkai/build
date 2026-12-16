@@ -7,9 +7,7 @@ password="$(pwgen -cns 15 1)"
 FILE="$HOME/.ssh/samba.txt"
 
 echo "$FILE"
-echo "$password"
-
-echo "$password" > "$FILE"
+echo "$password" | tee "$FILE"
 chmod 600 "$FILE"
 
 if sudo pdbedit -L | grep -q "^$USER:"; then
