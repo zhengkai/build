@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -e
 
-VER="4.0.2"
+VER="4.5.1"
 
 # 版本检查
 
@@ -38,6 +38,3 @@ sudo cp -R doc   "$TARGET"
 sudo cp -R share "$TARGET"
 sudo cp -R man   "${TARGET}share/"
 sudo cp -R bin   "$TARGET"
-
-cd "$(dirname "$(readlink -f "$0")")" || exit 1
-./vcpkg.sh
