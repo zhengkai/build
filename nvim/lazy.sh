@@ -7,7 +7,7 @@ if [ ! -d "$LAZY" ]; then
     git clone \
 		--filter=blob:none \
 		--depth 1 \
-		--branch=stable \
+		--branch=main \
 		https://github.com/folke/lazy.nvim.git "$LAZY" \
 		|| exit 1
 fi
