@@ -24,7 +24,6 @@ LOCAL_ZIP="/usr/local/src/$ZIP"
 set -x
 
 echo curl -s -L "https://github.com/protocolbuffers/protobuf/releases/download/${VER}/${ZIP}" -o "$LOCAL_ZIP"
-exit
 
 MIN_SIZE=1000000
 SIZE=$(wc -c <"$LOCAL_ZIP")
