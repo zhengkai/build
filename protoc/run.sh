@@ -1,9 +1,8 @@
 #!/usr/bin/env bash
 set -e
 
-VER=$(curl -s -H "Accept: application/vnd.github.v3+json" \
-	https://api.github.com/repos/protocolbuffers/protobuf/releases \
-	| jq -r '.[0].tag_name')
+DIR="$(dirname "$(readlink -f "$0")")"
+VER=$("${DIR}/../ver.sh" protocolbuffers/protobuf v37.1)
 
 echo "$VER"
 

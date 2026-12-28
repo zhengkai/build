@@ -15,7 +15,7 @@ fi
 
 cd "$(dirname "$(readlink -f "$0")")" || exit 1
 
-VER=$(./get-ver.sh "$PACKAGE") || VER="v1.3.2"
+VER=$(../ver.sh "$PACKAGE" v1.5.0)
 
 echo "$VER"
 

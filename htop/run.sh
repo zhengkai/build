@@ -2,11 +2,8 @@
 
 set -e
 
-VER=$(curl -s -H "Accept: application/vnd.github.v3+json" \
-	https://api.github.com/repos/htop-dev/htop/releases \
-	| jq -r '.[0].tag_name')
-
-# VER="3.5.3"
+DIR="$(dirname "$(readlink -f "$0")")"
+VER=$("${DIR}/../ver.sh" htop-dev/htop 3.5.3)
 
 sudo apt install -y libncursesw5-dev autotools-dev autoconf automake build-essential
 

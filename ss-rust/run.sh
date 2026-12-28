@@ -4,7 +4,7 @@ PACKAGE="shadowsocks/shadowsocks-rust"
 
 cd "$(dirname "$(readlink -f "$0")")" || exit 1
 
-VER=$(./get-ver.sh "$PACKAGE") || VER="v1.21.2"
+VER=$(../ver.sh "$PACKAGE" v1.25.0)
 
 echo "$VER"
 

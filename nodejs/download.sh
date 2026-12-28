@@ -12,6 +12,7 @@ LOCKFILE="${DIR}/update-bin.lock"
 exec 200>"$LOCKFILE"
 flock -n 200 || exit 1
 
+mkdir -p ver
 VER_FILE="${DIR}/ver/last.txt"
 LAST_VER="$(cat "$VER_FILE" || :)"
 if [ "$LAST_VER" == "$VER" ]; then

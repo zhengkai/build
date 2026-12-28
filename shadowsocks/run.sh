@@ -31,7 +31,8 @@ cd "$SS_SRC_DIR"
 		PREV_VER=$(cat "$VER_FILE")
 	fi
 
-	VER=$(git ls-remote --tags | grep -o 'refs/tags/v.*' | grep -v '\^' | grep -v '\[a-z\]+' | cut -d '/' -f 3 | cut -d 'v' -f 2 | grep -v '[a-zA-Z]' | sort -b -t . -k 1,1nr -k 2,2nr -k 3,3nr -k 4,4nr -k5,5nr | head -n 1)
+	VER=$("${DIR}/../ver.sh" shadowsocks/shadowsocks-c v3.3.6)
+	VER=${VER#v}
 	if [ -z "$VER" ]; then
 		>&2 echo 'can`t get release tags'
 		exit 1

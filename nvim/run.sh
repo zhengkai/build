@@ -27,11 +27,7 @@ elif [ "$ARCH" != "x86_64" ]; then
 fi
 
 DIR="$(dirname "$(readlink -f "$0")")" && cd "$DIR" || exit 1
-curl -s -H "Accept: application/vnd.github.v3+json" \
-	https://api.github.com/repos/neovim/neovim/releases \
-	> release.json
-COMMIT=$(jq -r '.[] | select(.tag_name=="stable") | .target_commitish' release.json)
-CHECK_VER=$(jq -r ".[] | select(.target_commitish==\"${COMMIT}\" and .tag_name!=\"stable\") | .tag_name" release.json)
+CHECK_VER=$(../ver.sh neovim/neovim v0.13.0)
 
 if [ -z "$CHECK_VER" ]; then
 	>&2 echo "can not found verion"

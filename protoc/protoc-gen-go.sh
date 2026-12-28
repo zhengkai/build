@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
 
-VER=$(curl -s -H "Accept: application/vnd.github.v3+json" \
-	https://api.github.com/repos/protocolbuffers/protobuf-go/releases \
-	| jq -r '.[0].tag_name')
+DIR="$(dirname "$(readlink -f "$0")")"
+VER=$("${DIR}/../ver.sh" protocolbuffers/protobuf-go v1.36.12)
 
 go install "google.golang.org/protobuf/cmd/protoc-gen-go@${VER}"
 

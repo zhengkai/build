@@ -2,8 +2,6 @@
 set -e
 
 cd "$(dirname "$(readlink -f "$0")")" || exit 1
-./get-ver.sh
 
-VER=$(cat ver/stable.txt)
-
-./download.sh "$VER"
+VER=$(../ver.sh --lts nodejs/node v26.15.1)
+echo ./download.sh "${VER#v}"

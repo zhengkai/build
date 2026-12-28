@@ -4,7 +4,7 @@ PACKAGE="shadowsocks/qtun"
 
 cd "$(dirname "$(readlink -f "$0")")" || exit 1
 
-VER=$(./get-ver.sh "$PACKAGE") || VER="v0.2.0"
+VER=$(../ver.sh "$PACKAGE" v0.3.0)
 
 echo "$VER"
 

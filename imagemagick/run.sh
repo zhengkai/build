@@ -40,17 +40,7 @@ fi
 		PREV_VER=$(cat "$VER_FILE")
 	fi
 
-	# VER=`git ls-remote --tags | grep -o 'refs/tags/[0-9].*' | grep -v '\^' | grep -v '\[a-z\]+' | cut -d '/' -f 3 | cut -d 'v' -f 2 | grep -v '[a-zA-Z]' | sort -b -t . -k 1,1nr -k 2,2nr -k 3,3nr -k 4,4nr -k5,5nr | head -n 1`
-	# VER=`git ls-remote --tags | grep -o 'refs/tags/[0-9].*' | grep -v '\^' | grep -v '\[a-z\]+' | cut -d '/' -f 3 | grep -v '[a-zA-Z]' | sort -b -t . -k 1,1nr -k 2,2nr -k 3,3nr -k 4,4nr -k5,5nr | head -n 1`
-	VER=$(git ls-remote --tags | grep -o 'refs/tags/[0-9].*' | grep -v '\^' | grep -v '\[a-z\]+' | cut -d '/' -f 3 | grep -v '[a-zA-Z]' | tr '-' '.' | sort -b -t . -k 1,1nr -k 2,2nr -k 3,3nr -k 4,4nr -k5,5nr | head -n 1)
-
-	if [[ "$VER" =~ ^([[:digit:]]+).([[:digit:]]+).([[:digit:]]+).([[:digit:]]+)$ ]]; then
-		VER="${BASH_REMATCH[1]}.${BASH_REMATCH[2]}.${BASH_REMATCH[3]}.${BASH_REMATCH[4]}"
-		echo "$VER"
-	else
-		>&2 echo 'can`t get release tags'
-		exit 1
-	fi
+	VER=$("${DIR}/../ver.sh" ImageMagick/ImageMagick 7.1.2-39)
 
 	if [ "$VER" == "$PREV_VER" ]; then
 		>&2 echo "newest version ${VER}, no need update"

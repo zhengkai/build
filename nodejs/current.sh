@@ -1,8 +1,7 @@
 #!/usr/bin/env bash
+set -e
 
 cd "$(dirname "$(readlink -f "$0")")" || exit 1
-./get-ver.sh
 
-VER=$(cat ver/current.txt)
-
-./download.sh "$VER"
+VER=$(../ver.sh nodejs/node v26.15.1)
+./download.sh "${VER#v}"

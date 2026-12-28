@@ -27,7 +27,8 @@ flock -x -n 200 || {
 	exit 1
 }
 
-CHECK_VER=$(./get-ver.sh)
+CHECK_VER=$(../ver.sh golang/go go1.27.5)
+CHECK_VER=${CHECK_VER#go}
 if [ -z "$CHECK_VER" ]; then
 	>&2 echo 'can not detect go version'
 	exit 1
