@@ -3,7 +3,7 @@ set -ex
 
 echo 'nvim config'
 
-npm install -g tree-sitter-cli
+#npm install -g tree-sitter-cli
 
 GIT="https://github.com/zhengkai/nvim.git"
 LOCAL="${HOME}/.config/nvim"

@@ -27,7 +27,8 @@ elif [ "$ARCH" != "x86_64" ]; then
 fi
 
 DIR="$(dirname "$(readlink -f "$0")")" && cd "$DIR" || exit 1
-CHECK_VER=$(../ver.sh neovim/neovim v0.13.0)
+#CHECK_VER=$(../ver.sh neovim/neovim v0.13.0)
+CHECK_VER="v0.12.7"
 
 if [ -z "$CHECK_VER" ]; then
 	>&2 echo "can not found verion"
